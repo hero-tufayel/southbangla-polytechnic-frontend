@@ -4,25 +4,37 @@ import { INSTITUTE_INFO, INSTITUTE_LOGO_URL } from '../data/courses';
 
 interface NavbarProps {
   onRegisterClick: () => void;
+  onNavigateSection?: (sectionId?: string) => void;
 }
 
 const NAV_LINKS = [
-  { href: '#about', label: 'About' },
-  { href: '#courses', label: 'Courses' },
-  { href: '#faculty', label: 'Faculty' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#about', id: 'about', label: 'About' },
+  { href: '#courses', id: 'courses', label: 'Courses' },
+  { href: '#faculty', id: 'faculty', label: 'Faculty' },
+  { href: '#faq', id: 'faq', label: 'FAQ' },
+  { href: '#contact', id: 'contact', label: 'Contact' },
 ];
 
-export function Navbar({ onRegisterClick }: NavbarProps) {
+export function Navbar({ onRegisterClick, onNavigateSection }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId?: string
+  ) => {
+    if (onNavigateSection) {
+      e.preventDefault();
+      onNavigateSection(sectionId);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200/80">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Brand mark */}
         <a
-          href="#home"
+          href="/"
+          onClick={(e) => handleLinkClick(e)}
           className="flex items-center gap-2.5 text-slate-900 font-bold text-base sm:text-lg tracking-tight whitespace-nowrap shrink-0"
         >
           <img
@@ -42,7 +54,8 @@ export function Navbar({ onRegisterClick }: NavbarProps) {
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={`/${link.href}`}
+              onClick={(e) => handleLinkClick(e, link.id)}
               className="hover:text-sky-600 transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-sky-500"
             >
               {link.label}
@@ -77,8 +90,11 @@ export function Navbar({ onRegisterClick }: NavbarProps) {
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
+              href={`/${link.href}`}
+              onClick={(e) => {
+                setMobileOpen(false);
+                handleLinkClick(e, link.id);
+              }}
               className="block py-2.5 px-2 text-sm font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50 rounded-md"
             >
               {link.label}

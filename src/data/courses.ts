@@ -541,6 +541,47 @@ export const COURSES: Course[] = [
     ],
   },
   {
+    id: 'civil-autocad-diploma',
+    code: 'SBPI-IA-204',
+    title: 'Diploma in Civil Technology & AutoCAD 2D/3D Drafting',
+    category: 'Industrial Attachment',
+    duration: '4 Months',
+    totalClasses: 44,
+    projectsCount: '8 Blueprint Projects',
+    campusFee: 14000,
+    regularFee: 21000,
+    modes: ['Campus (Barishal)'],
+    nextBatchDate: '20 Jan 2027',
+    schedule: 'Sat · Mon · Wed (10:30 AM)',
+    seatsLeft: 12,
+    instructor: 'Engr. Kamrul Islam',
+    instructorRole: 'Civil & Drafting Instructor',
+    summary:
+      'Hands-on civil engineering training covering architectural floor plans, AutoCAD 2D/3D structural drafting, building estimation, surveying basics, and site supervision.',
+    careerOutcomes: [
+      'AutoCAD Draftsman',
+      'Site Supervisor / Sub-Assistant Engineer',
+      'Building Estimation Technician',
+      'Civil Surveying Assistant',
+    ],
+    prerequisites: 'Suitable for SSC, HSC, and Diploma-in-Engineering (Civil) students.',
+    accentLabel: 'AutoCAD · Estimating · Site',
+    modules: [
+      {
+        title: 'AutoCAD 2D Architectural Drafting',
+        topics: ['Floor Plans & Elevations', 'Layers, Hatching & Dimensions', 'RAJUK/Municipal Drawing Sheets'],
+      },
+      {
+        title: '3D Modeling & Structural Drawings',
+        topics: ['Column, Beam & Slab Layouts', 'Foundation Details', 'Basic 3D Exterior Modeling'],
+      },
+      {
+        title: 'Estimating, Costing & Field Survey',
+        topics: ['BOQ & Material Estimation', 'Brickwork & RCC Quantity Take-off', 'Leveling & Site Measurement'],
+      },
+    ],
+  },
+  {
     id: 'japanese-language',
     code: 'SBPI-LS-702',
     title: 'Japanese Language (Basic Conversation & JLPT Prep)',

@@ -1,12 +1,28 @@
 import { ArrowUpRight } from 'lucide-react';
 import { INSTITUTE_INFO, INSTITUTE_LOGO_URL } from '../data/courses';
+import { DEPARTMENTS, type DepartmentSlug } from '../data/departments';
 
-export function Footer() {
+interface FooterProps {
+  onNavigateSection?: (sectionId?: string) => void;
+  onSelectDepartment?: (slug: DepartmentSlug) => void;
+}
+
+export function Footer({ onNavigateSection, onSelectDepartment }: FooterProps) {
+  const handleSectionClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    if (onNavigateSection) {
+      e.preventDefault();
+      onNavigateSection(sectionId);
+    }
+  };
+
   return (
     <footer className="bg-[#081329] text-slate-300 border-t border-slate-800">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <img
                 src={INSTITUTE_LOGO_URL}
@@ -29,38 +45,60 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
+          <div className="md:col-span-2 space-y-3">
             <h3 className="text-sm font-semibold text-white">Explore</h3>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <a href="#about" className="hover:text-white transition-colors">
+                <a href="/#about" onClick={(e) => handleSectionClick(e, 'about')} className="hover:text-white transition-colors">
                   About SBPI
                 </a>
               </li>
               <li>
-                <a href="#courses" className="hover:text-white transition-colors">
+                <a href="/#courses" onClick={(e) => handleSectionClick(e, 'courses')} className="hover:text-white transition-colors">
                   All Courses
                 </a>
               </li>
               <li>
-                <a href="#faculty" className="hover:text-white transition-colors">
+                <a href="/#faculty" onClick={(e) => handleSectionClick(e, 'faculty')} className="hover:text-white transition-colors">
                   Faculty
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-white transition-colors">
+                <a href="/#faq" onClick={(e) => handleSectionClick(e, 'faq')} className="hover:text-white transition-colors">
                   FAQ
                 </a>
               </li>
               <li>
-                <a href="#admissions" className="hover:text-white transition-colors">
+                <a href="/#admissions" onClick={(e) => handleSectionClick(e, 'admissions')} className="hover:text-white transition-colors">
                   Online Registration
                 </a>
               </li>
             </ul>
           </div>
 
-          <div className="md:col-span-4 space-y-3">
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="text-sm font-semibold text-white">Departments</h3>
+            <ul className="space-y-2.5 text-sm text-slate-400">
+              {DEPARTMENTS.map((dept) => (
+                <li key={dept.slug}>
+                  <a
+                    href={`/departments/${dept.slug}`}
+                    onClick={(e) => {
+                      if (onSelectDepartment) {
+                        e.preventDefault();
+                        onSelectDepartment(dept.slug);
+                      }
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    {dept.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3 space-y-3">
             <h3 className="text-sm font-semibold text-white">Contact &amp; Links</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
               {INSTITUTE_INFO.addressDisplay}

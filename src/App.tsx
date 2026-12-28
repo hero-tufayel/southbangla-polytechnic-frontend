@@ -3,16 +3,13 @@ import {
   ArrowRight,
   Award,
   BookOpen,
-  Cpu,
   DollarSign,
   GraduationCap,
-  Layers,
   Monitor,
   Search,
   ShieldCheck,
   TrendingUp,
   Users,
-  Zap,
 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { AboutSection } from './components/AboutSection';
@@ -22,8 +19,15 @@ import { AdmissionsSection } from './components/AdmissionsSection';
 import { FacultySection } from './components/FacultySection';
 import { FaqSection } from './components/FaqSection';
 import { CampusMapSection } from './components/CampusMapSection';
+import { DepartmentView } from './components/DepartmentView';
 import { Footer } from './components/Footer';
 import { COURSES, INSTITUTE_INFO } from './data/courses';
+import {
+  DEPARTMENTS,
+  getDepartmentBySlug,
+  getDepartmentSlugFromPath,
+  type DepartmentSlug,
+} from './data/departments';
 import type { Course, CourseRegistration, SeminarBooking } from './types/registration';
 import {
   loadRegistrations,
@@ -34,14 +38,6 @@ import {
   saveShortlist,
 } from './utils/storage';
 
-const DEPARTMENTS = [
-  { name: 'Computer Technology', desc: 'Computer Engineering & Technology', Icon: Cpu },
-  { name: 'Civil Technology', desc: 'Civil Engineering & Construction', Icon: Layers },
-  { name: 'Electrical Technology', desc: 'Electrical Engineering & Technology', Icon: Zap },
-  { name: 'Digital Marketing', desc: 'Digital Marketing & Freelancing Skills', Icon: TrendingUp },
-  { name: 'Computer Office', desc: 'Office Application Training', Icon: Monitor },
-];
-
 const HERO_FEATURES = [
   { title: '100% Student Support', Icon: Users },
   { title: 'Live & Offline Classes', Icon: Monitor },
@@ -50,6 +46,9 @@ const HERO_FEATURES = [
 ];
 
 export default function App() {
+  const [activeDepartmentSlug, setActiveDepartmentSlug] = useState<DepartmentSlug | null>(() =>
+    getDepartmentSlugFromPath(window.location.pathname)
+  );
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const [shortlist, setShortlist] = useState<string[]>(() => loadShortlist());
   const [registrations, setRegistrations] = useState<CourseRegistration[]>(() =>
@@ -70,6 +69,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const handlePopState = () => {
+      setActiveDepartmentSlug(getDepartmentSlugFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
     saveShortlist(shortlist);
   }, [shortlist]);
 
@@ -81,13 +88,43 @@ export default function App() {
     saveSeminarBookings(seminarBookings);
   }, [seminarBookings]);
 
+  const activeDepartment = activeDepartmentSlug
+    ? getDepartmentBySlug(activeDepartmentSlug)
+    : undefined;
+
+  const navigateToDepartment = (slug: DepartmentSlug) => {
+    setDetailCourse(null);
+    if (window.location.pathname !== `/departments/${slug}`) {
+      window.history.pushState({}, '', `/departments/${slug}`);
+    }
+    setActiveDepartmentSlug(slug);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToHome = (sectionId?: string) => {
+    const wasInDepartment = activeDepartmentSlug !== null;
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', sectionId ? `/#${sectionId}` : '/');
+    }
+    setActiveDepartmentSlug(null);
+
+    if (sectionId) {
+      window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, wasInDepartment ? 60 : 0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const scrollToAdmissions = (tab: 'course' | 'seminar' | 'history' = 'course') => {
     setAdmissionsTab(tab);
-    document.getElementById('admissions')?.scrollIntoView({ behavior: 'smooth' });
+    navigateToHome('admissions');
   };
 
   const handleRegisterCourse = (course: Course) => {
     setSelectedCourseId(course.id);
+    setDetailCourse(null);
     scrollToAdmissions('course');
   };
 
@@ -132,9 +169,24 @@ export default function App() {
         </div>
       )}
 
-      <Navbar onRegisterClick={() => scrollToAdmissions('course')} />
+      <Navbar
+        onRegisterClick={() => scrollToAdmissions('course')}
+        onNavigateSection={navigateToHome}
+      />
 
       <main className="flex-1">
+        {activeDepartment ? (
+          <DepartmentView
+            department={activeDepartment}
+            shortlist={shortlist}
+            onToggleShortlist={handleToggleShortlist}
+            onSelectCourseDetail={setDetailCourse}
+            onRegisterCourse={handleRegisterCourse}
+            onNavigateHome={navigateToHome}
+            onSelectDepartment={navigateToDepartment}
+          />
+        ) : (
+        <>
         {/* Hero matching south-bangla-polytechnic-institute4.vercel.app */}
         <section className="overflow-hidden bg-white border-b border-slate-200/80">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -277,13 +329,13 @@ export default function App() {
         </section>
 
         {/* Explore Our Departments Marquee */}
-        <section className="overflow-hidden bg-[#F8F9FC] py-10 border-b border-slate-200/80">
+        <section id="departments" className="overflow-hidden bg-[#F8F9FC] py-10 border-b border-slate-200/80">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Explore Our Departments
             </h2>
             <p className="mt-1.5 text-sm text-slate-500">
-              Choose your department and build your career.
+              Click any department to view its programs, fees, instructors, and admission details.
             </p>
           </div>
 
@@ -295,19 +347,31 @@ export default function App() {
                   aria-hidden={dup === 1}
                   className="flex shrink-0 gap-5 px-2.5"
                 >
-                  {DEPARTMENTS.map(({ name, desc, Icon }) => (
-                    <div
-                      key={`${dup}-${name}`}
-                      className="w-[260px] bg-white border border-slate-200/80 rounded-2xl p-5 flex items-center gap-4 shadow-sm hover:border-sky-300 transition-colors"
+                  {DEPARTMENTS.map(({ slug, name, shortDesc, Icon }) => (
+                    <a
+                      key={`${dup}-${slug}`}
+                      href={`/departments/${slug}`}
+                      tabIndex={dup === 1 ? -1 : 0}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateToDepartment(slug);
+                      }}
+                      className="group w-[280px] bg-white border border-slate-200/80 rounded-2xl p-5 flex items-center gap-4 shadow-sm hover:border-sky-400 hover:shadow-md focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20 transition-all cursor-pointer"
                     >
-                      <div className="h-12 w-12 shrink-0 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                      <div className="h-12 w-12 shrink-0 rounded-xl bg-sky-50 text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition-colors flex items-center justify-center">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </div>
-                      <div className="min-w-0">
-                        <p className="font-bold text-slate-900 text-sm truncate">{name}</p>
-                        <p className="text-xs text-slate-500 truncate mt-0.5">{desc}</p>
+                      <div className="min-w-0 flex-1 text-left">
+                        <p className="font-bold text-slate-900 group-hover:text-sky-700 transition-colors text-sm truncate">
+                          {name}
+                        </p>
+                        <p className="text-xs text-slate-500 truncate mt-0.5">{shortDesc}</p>
+                        <p className="text-[11px] font-semibold text-sky-600 mt-1.5 inline-flex items-center gap-1">
+                          Explore courses
+                          <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </p>
                       </div>
-                    </div>
+                    </a>
                   ))}
                 </div>
               ))}
@@ -350,9 +414,14 @@ export default function App() {
 
         {/* Contact & Live Google Maps Location (Barishal & Barguna Switcher) */}
         <CampusMapSection />
+        </>
+        )}
       </main>
 
-      <Footer />
+      <Footer
+        onNavigateSection={navigateToHome}
+        onSelectDepartment={navigateToDepartment}
+      />
 
       <CourseDetailDrawer
         course={detailCourse}
