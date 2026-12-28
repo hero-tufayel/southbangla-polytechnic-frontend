@@ -1,0 +1,6 @@
+{
+  "name": "South Bangla Polytechnic Institute",
+  "description": "Official course portal, industrial attachment catalog, online registration desk, and live campus location map for South Bangla Polytechnic Institute in Barishal.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
