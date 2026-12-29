@@ -18,7 +18,7 @@ export function FacultySection() {
     <section id="faculty" className="bg-[#F8F9FC] py-16 lg:py-20 border-t border-slate-200/80">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-semibold text-sky-600 mb-2">Our Faculty</p>
+          <p className="text-xs font-semibold text-[#0093e0] mb-2">Our Faculty</p>
           <h2
             className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight"
             style={{ textWrap: 'balance' }}
@@ -46,7 +46,7 @@ export function FacultySection() {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <p className="text-xs font-medium text-sky-600 mb-1">{member.subject}</p>
+                <p className="text-xs font-medium text-[#0093e0] mb-1">{member.subject}</p>
                 <h3 className="text-lg font-bold text-slate-900 leading-snug">{member.name}</h3>
                 <p className="mt-1 text-xs text-slate-500">{member.designation}</p>
               </div>
@@ -55,7 +55,7 @@ export function FacultySection() {
                 <button
                   type="button"
                   onClick={() => setSelected(member)}
-                  className="w-full h-10 rounded-lg bg-[#081329] hover:bg-sky-600 text-white text-sm font-semibold transition-colors duration-150 cursor-pointer"
+                  className="w-full h-10 rounded-lg bg-[#0b192c] hover:bg-[#04a9ff] text-white text-sm font-semibold transition-colors duration-150 cursor-pointer"
                 >
                   View Profile
                 </button>
@@ -81,7 +81,7 @@ export function FacultySection() {
               type="button"
               onClick={() => setSelected(null)}
               aria-label="Close faculty profile"
-              className="absolute right-4 top-4 h-9 w-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-sky-600 hover:text-white transition-colors cursor-pointer"
+              className="absolute right-4 top-4 h-9 w-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-[#04a9ff] hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -97,7 +97,7 @@ export function FacultySection() {
                 <h3 id="faculty-modal-title" className="text-2xl font-bold text-slate-900">
                   {selected.name}
                 </h3>
-                <p className="mt-1 font-medium text-sky-600">{selected.subject}</p>
+                <p className="mt-1 font-medium text-[#0093e0]">{selected.subject}</p>
                 <p className="mt-0.5 text-sm text-slate-500">{selected.designation}</p>
               </div>
             </div>
@@ -140,7 +140,7 @@ export function FacultySection() {
                 {selected.email && (
                   <a
                     href={`mailto:${selected.email}`}
-                    className="flex items-center gap-2 hover:text-sky-600 transition-colors w-fit"
+                    className="flex items-center gap-2 hover:text-[#0093e0] transition-colors w-fit"
                   >
                     <Mail className="h-4 w-4 text-slate-400" />
                     {selected.email}
@@ -149,7 +149,7 @@ export function FacultySection() {
                 {selected.phone && (
                   <a
                     href={`tel:${selected.phone.replace(/[^\d+]/g, '')}`}
-                    className="flex items-center gap-2 hover:text-sky-600 transition-colors font-mono tabular-nums w-fit"
+                    className="flex items-center gap-2 hover:text-[#0093e0] transition-colors font-mono tabular-nums w-fit"
                   >
                     <Phone className="h-4 w-4 text-slate-400" />
                     {selected.phone}

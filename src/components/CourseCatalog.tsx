@@ -34,7 +34,7 @@ function CourseMedia({ course }: { course: Course }) {
   }
 
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-xl bg-sky-600/[0.05] border-b border-slate-200/70 p-6 flex flex-col justify-between">
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-xl bg-[#04a9ff]/[0.05] border-b border-slate-200/70 p-6 flex flex-col justify-between">
       <div className="flex items-center justify-between text-xs font-mono text-slate-500">
         <span>{course.code}</span>
         <span>{course.duration}</span>
@@ -101,7 +101,7 @@ export function CourseCatalog({
     <section id="courses" className="py-16 lg:py-20 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200/80">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium text-sky-600 mb-2">Course Directory</p>
+          <p className="text-xs font-medium text-[#0093e0] mb-2">Course Directory</p>
           <h2
             className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
             style={{ fontFamily: 'var(--font-display)', textWrap: 'balance' }}
@@ -125,7 +125,7 @@ export function CourseCatalog({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search courses, skills, or codes"
             aria-label="Search courses"
-            className="w-full h-11 pl-10 pr-9 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15 transition-all"
+            className="w-full h-11 pl-10 pr-9 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#04a9ff] focus:ring-2 focus:ring-[#04a9ff]/15 transition-all"
           />
           {searchQuery && (
             <button
@@ -172,7 +172,7 @@ export function CourseCatalog({
                 id="mode-filter"
                 value={selectedMode}
                 onChange={(e) => setSelectedMode(e.target.value as 'All Modes' | LearningMode)}
-                className="h-9 px-3 bg-white border border-slate-300 rounded-md text-xs sm:text-sm text-slate-800 focus:border-sky-600 cursor-pointer"
+                className="h-9 px-3 bg-white border border-slate-300 rounded-md text-xs sm:text-sm text-slate-800 focus:border-[#04a9ff] cursor-pointer"
               >
                 {MODE_OPTIONS.map((mode) => (
                   <option key={mode} value={mode}>
@@ -187,7 +187,7 @@ export function CourseCatalog({
               onClick={() => setShowSavedOnly((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 px-3 h-9 rounded-md border text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 showSavedOnly
-                  ? 'border-sky-600 bg-sky-50 text-sky-600'
+                  ? 'border-[#04a9ff] bg-[#eaf6ff] text-[#0093e0]'
                   : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'
               }`}
             >
@@ -204,7 +204,7 @@ export function CourseCatalog({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="text-sky-600 font-medium hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                className="text-[#0093e0] font-medium hover:underline cursor-pointer whitespace-nowrap shrink-0"
               >
                 Reset filters
               </button>
@@ -223,7 +223,7 @@ export function CourseCatalog({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 px-4 py-2 bg-sky-600 text-white text-sm font-semibold rounded-lg hover:bg-sky-700 transition-colors cursor-pointer"
+            className="mt-5 px-4 py-2 bg-[#04a9ff] text-white text-sm font-semibold rounded-lg hover:bg-[#0093e0] transition-colors cursor-pointer"
           >
             View all programs
           </button>
@@ -255,7 +255,7 @@ export function CourseCatalog({
                         }
                         className={`p-1.5 rounded-md transition-colors cursor-pointer shrink-0 ${
                           isSaved
-                            ? 'text-sky-600 bg-sky-50'
+                            ? 'text-[#0093e0] bg-[#eaf6ff]'
                             : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
                         }`}
                       >
@@ -301,7 +301,7 @@ export function CourseCatalog({
                   <button
                     type="button"
                     onClick={() => onRegisterCourse(course)}
-                    className="flex-1 h-10 px-4 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                    className="flex-1 h-10 px-4 bg-[#04a9ff] hover:bg-[#0093e0] text-white text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
                   >
                     Register
                   </button>

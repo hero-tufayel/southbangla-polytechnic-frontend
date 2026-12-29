@@ -48,7 +48,7 @@ export function AboutSection() {
 
               <a
                 href={`tel:${INSTITUTE_INFO.hotline}`}
-                className="flex min-h-[58px] items-center justify-center gap-2 rounded-lg bg-sky-600 hover:bg-sky-700 px-3 text-center text-xs font-semibold text-white transition-colors"
+                className="flex min-h-[58px] items-center justify-center gap-2 rounded-lg bg-[#04a9ff] hover:bg-[#0093e0] px-3 text-center text-xs font-semibold text-white transition-colors"
               >
                 <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="leading-tight">
@@ -74,7 +74,7 @@ export function AboutSection() {
                 />
               </div>
 
-              <div className="flex min-h-[58px] items-center justify-center gap-2.5 rounded-lg bg-[#081329] px-3 text-white">
+              <div className="flex min-h-[58px] items-center justify-center gap-2.5 rounded-lg bg-[#0b192c] px-3 text-white">
                 <span className="text-xl font-bold text-sky-400 font-mono tabular-nums">10+</span>
                 <span className="text-[11px] font-medium leading-tight">
                   Years of Excellence
@@ -87,7 +87,7 @@ export function AboutSection() {
 
           {/* Right Side Content */}
           <div>
-            <p className="text-xs font-semibold text-sky-600 mb-2">
+            <p className="text-xs font-semibold text-[#0093e0] mb-2">
               About South Bangla Polytechnic · Estd. {INSTITUTE_INFO.established}
             </p>
             <h2
@@ -110,11 +110,11 @@ export function AboutSection() {
                 const Icon = STAT_ICONS[item.id] ?? Globe;
                 return (
                   <div key={item.id} className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-sky-50 text-sky-600">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-[#eaf6ff] text-[#0093e0]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="text-lg sm:text-xl font-extrabold leading-tight text-sky-600 font-mono tabular-nums">
+                      <p className="text-lg sm:text-xl font-extrabold leading-tight text-[#0093e0] font-mono tabular-nums">
                         {item.value}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600 leading-tight">{item.label}</p>
@@ -126,7 +126,7 @@ export function AboutSection() {
 
             <a
               href="#faculty"
-              className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-sky-600 hover:text-sky-800 transition-colors"
+              className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#0093e0] hover:text-sky-800 transition-colors"
             >
               Meet Our Faculty &amp; Leadership
               <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />

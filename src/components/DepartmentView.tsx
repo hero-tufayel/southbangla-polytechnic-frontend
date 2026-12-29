@@ -43,7 +43,7 @@ function DeptCourseImage({ course }: { course: Course }) {
   }
 
   return (
-    <div className="aspect-[4/3] w-full overflow-hidden rounded-t-xl bg-sky-600/[0.05] border-b border-slate-200/70 p-6 flex flex-col justify-between">
+    <div className="aspect-[4/3] w-full overflow-hidden rounded-t-xl bg-[#04a9ff]/[0.05] border-b border-slate-200/70 p-6 flex flex-col justify-between">
       <div className="flex items-center justify-between text-xs font-mono text-slate-500">
         <span>{course.code}</span>
         <span>{course.duration}</span>
@@ -87,7 +87,7 @@ export function DepartmentView({
               <button
                 type="button"
                 onClick={() => onNavigateHome()}
-                className="hover:text-sky-600 transition-colors cursor-pointer"
+                className="hover:text-[#0093e0] transition-colors cursor-pointer"
               >
                 Home
               </button>
@@ -95,7 +95,7 @@ export function DepartmentView({
               <button
                 type="button"
                 onClick={() => onNavigateHome('departments')}
-                className="hover:text-sky-600 transition-colors cursor-pointer"
+                className="hover:text-[#0093e0] transition-colors cursor-pointer"
               >
                 Departments
               </button>
@@ -106,7 +106,7 @@ export function DepartmentView({
             <button
               type="button"
               onClick={() => onNavigateHome('departments')}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-sky-600 hover:text-sky-700 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#0093e0] hover:text-[#0093e0] transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to Home
@@ -126,8 +126,8 @@ export function DepartmentView({
                   }}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 border transition-colors ${
                     isActive
-                      ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-sky-300 hover:text-sky-700 hover:bg-sky-50'
+                      ? 'bg-[#04a9ff] text-white border-[#04a9ff] shadow-sm'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#04a9ff]/60 hover:text-[#0093e0] hover:bg-[#eaf6ff]'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -140,7 +140,7 @@ export function DepartmentView({
       </div>
 
       {/* Department Hero */}
-      <section className="bg-[#081329] text-white">
+      <section className="bg-[#0b192c] text-white">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
@@ -176,7 +176,7 @@ export function DepartmentView({
                   <button
                     type="button"
                     onClick={() => onRegisterCourse(deptCourses[0])}
-                    className="h-12 px-6 bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold rounded-lg inline-flex items-center gap-2 transition-colors cursor-pointer"
+                    className="h-12 px-6 bg-[#04a9ff] hover:bg-[#0093e0] text-white text-sm font-semibold rounded-lg inline-flex items-center gap-2 transition-colors cursor-pointer"
                   >
                     <GraduationCap className="h-4 w-4" aria-hidden="true" />
                     Register in {department.name}
@@ -185,7 +185,7 @@ export function DepartmentView({
                 )}
                 <a
                   href={`tel:${INSTITUTE_INFO.hotline}`}
-                  className="h-12 px-5 border border-slate-600 hover:border-sky-400 text-slate-100 text-sm font-semibold rounded-lg inline-flex items-center gap-2 transition-colors"
+                  className="h-12 px-5 border border-slate-600 hover:border-[#04a9ff] text-slate-100 text-sm font-semibold rounded-lg inline-flex items-center gap-2 transition-colors"
                 >
                   <Phone className="h-4 w-4 text-sky-400" aria-hidden="true" />
                   {INSTITUTE_INFO.hotlineDisplay}
@@ -229,7 +229,7 @@ export function DepartmentView({
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-slate-200/80">
           <div>
-            <p className="text-xs font-semibold text-sky-600 mb-1.5">Department Programs</p>
+            <p className="text-xs font-semibold text-[#0093e0] mb-1.5">Department Programs</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Courses under {department.name}
             </h2>
@@ -237,7 +237,7 @@ export function DepartmentView({
           <button
             type="button"
             onClick={() => onNavigateHome('courses')}
-            className="text-sm font-semibold text-sky-600 hover:text-sky-700 inline-flex items-center gap-1 cursor-pointer w-fit"
+            className="text-sm font-semibold text-[#0093e0] hover:text-[#0093e0] inline-flex items-center gap-1 cursor-pointer w-fit"
           >
             View all institute courses
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -270,7 +270,7 @@ export function DepartmentView({
                         }
                         className={`p-1.5 rounded-md transition-colors cursor-pointer shrink-0 ${
                           isSaved
-                            ? 'text-sky-600 bg-sky-50'
+                            ? 'text-[#0093e0] bg-[#eaf6ff]'
                             : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
                         }`}
                       >
@@ -310,7 +310,7 @@ export function DepartmentView({
                   <button
                     type="button"
                     onClick={() => onRegisterCourse(course)}
-                    className="flex-1 h-10 px-4 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                    className="flex-1 h-10 px-4 bg-[#04a9ff] hover:bg-[#0093e0] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
                   >
                     Register
                   </button>
@@ -332,7 +332,7 @@ export function DepartmentView({
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-5">
-              <div className="h-10 w-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl bg-[#eaf6ff] text-[#0093e0] flex items-center justify-center">
                 <Briefcase className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="text-lg font-bold text-slate-900">Career Paths</h3>
@@ -340,7 +340,7 @@ export function DepartmentView({
             <ul className="space-y-2.5 text-sm text-slate-700">
               {department.careerPaths.map((role) => (
                 <li key={role} className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 text-[#0093e0] shrink-0" aria-hidden="true" />
                   <span>{role}</span>
                 </li>
               ))}
@@ -349,7 +349,7 @@ export function DepartmentView({
 
           <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-5">
-              <div className="h-10 w-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl bg-[#eaf6ff] text-[#0093e0] flex items-center justify-center">
                 <Wrench className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="text-lg font-bold text-slate-900">Practical Lab Facilities</h3>
@@ -357,7 +357,7 @@ export function DepartmentView({
             <ul className="space-y-2.5 text-sm text-slate-700">
               {department.labFacilities.map((facility) => (
                 <li key={facility} className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 text-[#0093e0] shrink-0" aria-hidden="true" />
                   <span>{facility}</span>
                 </li>
               ))}
@@ -370,7 +370,7 @@ export function DepartmentView({
           <div className="mt-14">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
               <div>
-                <p className="text-xs font-semibold text-sky-600 mb-1">Mentors</p>
+                <p className="text-xs font-semibold text-[#0093e0] mb-1">Mentors</p>
                 <h3 className="text-2xl font-bold text-slate-900">
                   Instructors in {department.name}
                 </h3>
@@ -378,7 +378,7 @@ export function DepartmentView({
               <button
                 type="button"
                 onClick={() => onNavigateHome('faculty')}
-                className="text-sm font-medium text-sky-600 hover:text-sky-700 cursor-pointer w-fit"
+                className="text-sm font-medium text-[#0093e0] hover:text-[#0093e0] cursor-pointer w-fit"
               >
                 See all faculty →
               </button>
@@ -398,7 +398,7 @@ export function DepartmentView({
                   />
                   <div className="min-w-0">
                     <p className="font-bold text-slate-900 truncate">{member.name}</p>
-                    <p className="text-xs font-medium text-sky-600 mt-0.5 truncate">
+                    <p className="text-xs font-medium text-[#0093e0] mt-0.5 truncate">
                       {member.designation}
                     </p>
                     <p className="text-xs text-slate-500 mt-1">{member.experience}</p>

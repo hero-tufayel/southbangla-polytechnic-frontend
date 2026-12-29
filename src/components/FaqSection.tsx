@@ -9,7 +9,7 @@ export function FaqSection() {
     <section id="faq" className="bg-white py-16 lg:py-20 border-t border-slate-200/80">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <p className="text-xs font-semibold text-sky-600 mb-2">FAQ</p>
+          <p className="text-xs font-semibold text-[#0093e0] mb-2">FAQ</p>
           <h2
             className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight"
             style={{ textWrap: 'balance' }}
@@ -39,7 +39,7 @@ export function FaqSection() {
                   <span className="text-base sm:text-lg leading-snug">{item.question}</span>
                   <ChevronDown
                     className={`h-5 w-5 text-slate-500 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-sky-600' : ''
+                      isOpen ? 'rotate-180 text-[#0093e0]' : ''
                     }`}
                     aria-hidden="true"
                   />

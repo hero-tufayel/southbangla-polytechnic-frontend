@@ -493,7 +493,7 @@ function LiveMapPanel({ activeCampusKey }: { activeCampusKey: CampusKey }) {
         loadingStatus === APILoadingStatus.AUTH_FAILURE ||
         campusError ? (
           <div className="h-full min-h-[340px] p-8 flex flex-col items-center justify-center text-center bg-white">
-            <MapPin className="h-8 w-8 text-sky-600 mb-3" />
+            <MapPin className="h-8 w-8 text-[#0093e0] mb-3" />
             <h3 className="text-lg font-bold text-slate-900">{config.title}</h3>
             <p className="mt-1 text-sm text-slate-600">{config.addressLabel}</p>
             <p className="mt-2 text-xs text-slate-500">
@@ -503,7 +503,7 @@ function LiveMapPanel({ activeCampusKey }: { activeCampusKey: CampusKey }) {
               href={externalDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 px-5 py-2.5 bg-sky-600 text-white text-sm font-semibold rounded-lg hover:bg-sky-700 inline-flex items-center gap-2"
+              className="mt-4 px-5 py-2.5 bg-[#04a9ff] text-white text-sm font-semibold rounded-lg hover:bg-[#0093e0] inline-flex items-center gap-2"
             >
               Open in Google Maps
               <ExternalLink className="h-3.5 w-3.5" />
@@ -551,7 +551,7 @@ function LiveMapPanel({ activeCampusKey }: { activeCampusKey: CampusKey }) {
             type="button"
             onClick={handleUseMyLocation}
             disabled={geoLoading}
-            className="inline-flex items-center gap-1 text-xs font-medium text-sky-600 hover:underline disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#0093e0] hover:underline disabled:opacity-60 cursor-pointer"
           >
             <Crosshair className="h-3.5 w-3.5" />
             {geoLoading ? 'Locating...' : 'Use my location'}
@@ -575,7 +575,7 @@ function LiveMapPanel({ activeCampusKey }: { activeCampusKey: CampusKey }) {
               }}
               placeholder="Starting point (e.g. Nathullabad)"
               aria-label="Starting point for directions"
-              className="w-full h-10 pl-9 pr-8 bg-[#F8F9FC] border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:bg-white"
+              className="w-full h-10 pl-9 pr-8 bg-[#F8F9FC] border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#04a9ff] focus:bg-white"
             />
             {(originInput || origin) && (
               <button
@@ -600,7 +600,7 @@ function LiveMapPanel({ activeCampusKey }: { activeCampusKey: CampusKey }) {
                       <button
                         type="button"
                         onClick={() => handleSelectSuggestion(item)}
-                        className="w-full text-left px-3 py-2 text-xs text-slate-800 hover:bg-sky-50 cursor-pointer"
+                        className="w-full text-left px-3 py-2 text-xs text-slate-800 hover:bg-[#eaf6ff] cursor-pointer"
                       >
                         {label}
                       </button>
@@ -636,7 +636,7 @@ function LiveMapPanel({ activeCampusKey }: { activeCampusKey: CampusKey }) {
             href={externalDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-10 px-4 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-lg inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+            className="h-10 px-4 bg-[#04a9ff] hover:bg-[#0093e0] text-white text-xs font-semibold rounded-lg inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <Navigation className="h-3.5 w-3.5" />
             Directions
@@ -647,7 +647,7 @@ function LiveMapPanel({ activeCampusKey }: { activeCampusKey: CampusKey }) {
         {routeError && <p className="text-xs text-red-700">{routeError}</p>}
         {routeLoading && <p className="text-xs text-slate-500">Calculating live route...</p>}
         {routeSummary && !routeLoading && (
-          <div className="flex items-center justify-between text-xs bg-sky-50 border border-sky-200/80 rounded-lg px-3.5 py-2.5">
+          <div className="flex items-center justify-between text-xs bg-[#eaf6ff] border border-sky-200/80 rounded-lg px-3.5 py-2.5">
             <span className="inline-flex items-center gap-1.5 font-medium text-sky-800">
               <RouteIcon className="h-3.5 w-3.5" />
               Route distance &amp; time
@@ -682,7 +682,7 @@ export function CampusMapSection() {
     <section id="contact" className="bg-[#F8F9FC] py-16 lg:py-20 border-t border-slate-200/80">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-semibold text-sky-600 mb-2">Get In Touch</p>
+          <p className="text-xs font-semibold text-[#0093e0] mb-2">Get In Touch</p>
           <h2
             className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight"
             style={{ textWrap: 'balance' }}
@@ -723,7 +723,7 @@ export function CampusMapSection() {
                 href={INSTITUTE_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 hover:border-[#04a9ff]/60 hover:bg-[#eaf6ff]/40 transition-colors"
               >
                 <div className="h-11 w-11 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-slate-800">
                   <MessageCircle className="h-5 w-5" />
@@ -738,7 +738,7 @@ export function CampusMapSection() {
 
               <a
                 href={`tel:+880${INSTITUTE_INFO.phone.slice(1)}`}
-                className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 hover:border-[#04a9ff]/60 hover:bg-[#eaf6ff]/40 transition-colors"
               >
                 <div className="h-11 w-11 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-slate-800">
                   <Phone className="h-5 w-5" />
@@ -753,7 +753,7 @@ export function CampusMapSection() {
 
               <a
                 href={`mailto:${INSTITUTE_INFO.email}`}
-                className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 hover:border-[#04a9ff]/60 hover:bg-[#eaf6ff]/40 transition-colors"
               >
                 <div className="h-11 w-11 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-slate-800">
                   <Mail className="h-5 w-5" />
@@ -766,7 +766,7 @@ export function CampusMapSection() {
 
               <div className="rounded-xl border border-slate-200 p-4 space-y-3">
                 <div className="flex items-start gap-4">
-                  <div className="h-11 w-11 shrink-0 rounded-full bg-sky-50 flex items-center justify-center text-sky-600">
+                  <div className="h-11 w-11 shrink-0 rounded-full bg-[#eaf6ff] flex items-center justify-center text-[#0093e0]">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -798,7 +798,7 @@ export function CampusMapSection() {
                   <button
                     type="button"
                     onClick={handleCopyAddress}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-sky-600 hover:underline cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#0093e0] hover:underline cursor-pointer shrink-0"
                   >
                     {copiedAddress ? (
                       <>
@@ -830,7 +830,7 @@ export function CampusMapSection() {
               </APIProvider>
             ) : (
               <div className="h-full min-h-[420px] p-10 flex flex-col items-center justify-center text-center">
-                <MapPin className="h-8 w-8 text-sky-600 mb-3" />
+                <MapPin className="h-8 w-8 text-[#0093e0] mb-3" />
                 <h3 className="text-lg font-bold text-slate-900">
                   {CAMPUSES[activeCampus].addressLabel}
                 </h3>
@@ -844,7 +844,7 @@ export function CampusMapSection() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-sky-600 text-white text-sm font-semibold rounded-lg hover:bg-sky-700"
+                  className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-[#04a9ff] text-white text-sm font-semibold rounded-lg hover:bg-[#0093e0]"
                 >
                   Open in Google Maps
                   <ExternalLink className="h-3.5 w-3.5" />

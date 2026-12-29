@@ -187,7 +187,7 @@ export function AdmissionsSection({
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-slate-200">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-sky-600 mb-2">Admissions &amp; Registration</p>
+            <p className="text-xs font-medium text-[#0093e0] mb-2">Admissions &amp; Registration</p>
             <h2
               className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
               style={{ fontFamily: 'var(--font-display)', textWrap: 'balance' }}
@@ -242,9 +242,9 @@ export function AdmissionsSection({
           <div className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <form onSubmit={handleCourseSubmit} className="lg:col-span-7 space-y-5" noValidate>
               {lastCreated && (
-                <div className="p-4 bg-sky-50 border border-sky-600/30 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-4 bg-[#eaf6ff] border border-[#04a9ff]/30 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <p className="text-sm font-semibold text-sky-600">
+                    <p className="text-sm font-semibold text-[#0093e0]">
                       Registration saved — {lastCreated.id}
                     </p>
                     <p className="text-xs text-slate-700 mt-1">
@@ -256,7 +256,7 @@ export function AdmissionsSection({
                     <button
                       type="button"
                       onClick={() => onTabChange('history')}
-                      className="px-3 py-1.5 text-xs font-semibold text-sky-600 bg-white border border-sky-600/30 rounded-md hover:bg-slate-50 cursor-pointer whitespace-nowrap"
+                      className="px-3 py-1.5 text-xs font-semibold text-[#0093e0] bg-white border border-[#04a9ff]/30 rounded-md hover:bg-slate-50 cursor-pointer whitespace-nowrap"
                     >
                       View Admission Slip
                     </button>
@@ -288,7 +288,7 @@ export function AdmissionsSection({
                   id="reg-course"
                   value={selectedCourseId}
                   onChange={(e) => onCourseChange(e.target.value)}
-                  className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15"
+                  className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-[#04a9ff] focus:ring-2 focus:ring-[#04a9ff]/15"
                 >
                   {COURSES.map((course) => (
                     <option key={course.id} value={course.id}>
@@ -310,7 +310,7 @@ export function AdmissionsSection({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Toufiqul Islam"
-                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15"
+                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#04a9ff] focus:ring-2 focus:ring-[#04a9ff]/15"
                   />
                 </div>
                 <div>
@@ -324,7 +324,7 @@ export function AdmissionsSection({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="017XXXXXXXX"
-                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15"
+                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:border-[#04a9ff] focus:ring-2 focus:ring-[#04a9ff]/15"
                   />
                 </div>
               </div>
@@ -341,7 +341,7 @@ export function AdmissionsSection({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="student@example.com"
-                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15"
+                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#04a9ff] focus:ring-2 focus:ring-[#04a9ff]/15"
                   />
                 </div>
                 <div>
@@ -355,7 +355,7 @@ export function AdmissionsSection({
                     id="reg-education"
                     value={education}
                     onChange={(e) => setEducation(e.target.value)}
-                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-sky-600"
+                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-[#04a9ff]"
                   >
                     <option>Diploma in Engineering (Running)</option>
                     <option>Diploma in Engineering (Graduate)</option>
@@ -376,7 +376,7 @@ export function AdmissionsSection({
                     id="reg-mode"
                     value={mode}
                     onChange={(e) => setMode(e.target.value as LearningMode)}
-                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-sky-600"
+                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-[#04a9ff]"
                   >
                     {selectedCourse.modes.map((m) => (
                       <option key={m} value={m}>
@@ -393,7 +393,7 @@ export function AdmissionsSection({
                     id="reg-shift"
                     value={shift}
                     onChange={(e) => setShift(e.target.value as CourseRegistration['shift'])}
-                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-sky-600"
+                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-[#04a9ff]"
                   >
                     <option>Morning (9:30 AM)</option>
                     <option>Afternoon (3:00 PM)</option>
@@ -413,7 +413,7 @@ export function AdmissionsSection({
                   id="reg-payment"
                   value={paymentPreference}
                   onChange={(e) => setPaymentPreference(e.target.value as PaymentPreference)}
-                  className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-sky-600"
+                  className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-[#04a9ff]"
                 >
                   <option>Campus Admission Desk</option>
                   <option>bKash / Nagad Reference</option>
@@ -432,14 +432,14 @@ export function AdmissionsSection({
                     value={transactionNote}
                     onChange={(e) => setTransactionNote(e.target.value)}
                     placeholder="Enter TrxID or sender last 4 digits"
-                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:border-sky-600"
+                    className="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:border-[#04a9ff]"
                   />
                 </div>
               )}
 
               <button
                 type="submit"
-                className="w-full sm:w-auto h-11 px-7 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold rounded-lg transition-colors duration-150 cursor-pointer"
+                className="w-full sm:w-auto h-11 px-7 bg-[#04a9ff] hover:bg-[#0093e0] text-white text-sm font-semibold rounded-lg transition-colors duration-150 cursor-pointer"
               >
                 Submit Course Registration
               </button>
@@ -480,7 +480,7 @@ export function AdmissionsSection({
                 </div>
                 <div className="flex items-center justify-between pt-2 border-t border-slate-200">
                   <span className="font-semibold text-slate-900">Payable Tuition</span>
-                  <span className="font-mono text-xl font-bold text-sky-600">
+                  <span className="font-mono text-xl font-bold text-[#0093e0]">
                     {formatBdt(activeFee)}
                   </span>
                 </div>
@@ -517,7 +517,7 @@ export function AdmissionsSection({
                     onClick={() => setSeminarId(seminar.id)}
                     className={`w-full text-left p-5 rounded-xl border transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-sky-50 border-sky-600'
+                        ? 'bg-[#eaf6ff] border-[#04a9ff]'
                         : 'bg-white border-slate-200 hover:border-slate-300'
                     }`}
                   >
@@ -551,7 +551,7 @@ export function AdmissionsSection({
               </h3>
 
               {semSuccess && (
-                <div className="p-3 bg-sky-50 border border-sky-600/30 rounded-lg text-xs text-sky-600 font-medium">
+                <div className="p-3 bg-[#eaf6ff] border border-[#04a9ff]/30 rounded-lg text-xs text-[#0093e0] font-medium">
                   {semSuccess}
                 </div>
               )}
@@ -575,7 +575,7 @@ export function AdmissionsSection({
                   value={semName}
                   onChange={(e) => setSemName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm focus:border-sky-600"
+                  className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm focus:border-[#04a9ff]"
                 />
               </div>
               <div>
@@ -589,7 +589,7 @@ export function AdmissionsSection({
                   value={semPhone}
                   onChange={(e) => setSemPhone(e.target.value)}
                   placeholder="017XXXXXXXX"
-                  className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm font-mono focus:border-sky-600"
+                  className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm font-mono focus:border-[#04a9ff]"
                 />
               </div>
               <div>
@@ -603,13 +603,13 @@ export function AdmissionsSection({
                   value={semEmail}
                   onChange={(e) => setSemEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm focus:border-sky-600"
+                  className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm focus:border-[#04a9ff]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full h-11 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                className="w-full h-11 bg-[#04a9ff] hover:bg-[#0093e0] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
               >
                 Confirm Free Seat
               </button>
@@ -632,7 +632,7 @@ export function AdmissionsSection({
                 <button
                   type="button"
                   onClick={() => onTabChange('course')}
-                  className="mt-5 px-5 py-2.5 bg-sky-600 text-white text-sm font-semibold rounded-lg hover:bg-sky-700 cursor-pointer"
+                  className="mt-5 px-5 py-2.5 bg-[#04a9ff] text-white text-sm font-semibold rounded-lg hover:bg-[#0093e0] cursor-pointer"
                 >
                   Open Registration Form
                 </button>
@@ -660,7 +660,7 @@ export function AdmissionsSection({
                         >
                           <div className="space-y-2">
                             <div className="flex items-center justify-between gap-3">
-                              <span className="font-mono text-sm font-semibold text-sky-600">
+                              <span className="font-mono text-sm font-semibold text-[#0093e0]">
                                 {reg.id}
                               </span>
                               <span className="text-xs text-slate-600">{reg.status}</span>
@@ -683,11 +683,11 @@ export function AdmissionsSection({
                             <button
                               type="button"
                               onClick={() => handleCopyId(reg.id)}
-                              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-sky-600 cursor-pointer"
+                              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-[#0093e0] cursor-pointer"
                             >
                               {copiedId === reg.id ? (
                                 <>
-                                  <Check className="h-3.5 w-3.5 text-sky-600" />
+                                  <Check className="h-3.5 w-3.5 text-[#0093e0]" />
                                   Copied ID
                                 </>
                               ) : (

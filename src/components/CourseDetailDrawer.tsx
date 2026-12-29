@@ -116,7 +116,7 @@ export function CourseDetailDrawer({
                       {mod.topics.map((topic) => (
                         <li key={topic} className="flex items-center gap-2">
                           <CheckCircle2
-                            className="h-3.5 w-3.5 text-sky-600 shrink-0"
+                            className="h-3.5 w-3.5 text-[#0093e0] shrink-0"
                             aria-hidden="true"
                           />
                           <span>{topic}</span>
@@ -155,7 +155,7 @@ export function CourseDetailDrawer({
               onClose();
               onRegisterCourse(course);
             }}
-            className="h-11 px-6 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="h-11 px-6 bg-[#04a9ff] hover:bg-[#0093e0] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             Enroll in This Course
           </button>
