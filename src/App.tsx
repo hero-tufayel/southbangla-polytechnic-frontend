@@ -1,12 +1,7 @@
 import { useEffect, useState } from 'react';
-import {
-  ArrowRight,
-  CheckCircle2,
-  GraduationCap,
-  Search,
-  TrendingUp,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Navbar } from './components/Navbar';
+import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { UpcomingBatchesSection } from './components/UpcomingBatchesSection';
 import { CourseCatalog } from './components/CourseCatalog';
@@ -24,7 +19,7 @@ import { FaqSection } from './components/FaqSection';
 import { CampusMapSection } from './components/CampusMapSection';
 import { DepartmentView } from './components/DepartmentView';
 import { Footer } from './components/Footer';
-import { COURSES, INSTITUTE_INFO } from './data/courses';
+import { COURSES } from './data/courses';
 import {
   DEPARTMENTS,
   getDepartmentBySlug,
@@ -40,8 +35,6 @@ import {
   saveSeminarBookings,
   saveShortlist,
 } from './utils/storage';
-
-const HERO_TRUST_ITEMS = ['100% Job Support', 'Live & Offline', 'Govt Certified'];
 
 export default function App() {
   const [activeDepartmentSlug, setActiveDepartmentSlug] = useState<DepartmentSlug | null>(() =>
@@ -187,160 +180,8 @@ export default function App() {
           />
         ) : (
           <>
-            {/* 1. Hero matching PeopleNTech BD */}
-            <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-20 overflow-hidden bg-white border-b border-[#d6dae7]">
-              <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
-                  {/* Left 7-column copy */}
-                  <div className="lg:col-span-7">
-                    <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0093e0] mb-4">
-                      <GraduationCap className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>
-                        Leading Technical &amp; IT Training Institute · Estd.{' '}
-                        {INSTITUTE_INFO.established}
-                      </span>
-                    </p>
-
-                    <h1
-                      className="text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.14] tracking-tight text-[#0b192c]"
-                      style={{ textWrap: 'balance' }}
-                    >
-                      Creating Skilled Manpower &amp;{' '}
-                      <span className="text-[#04a9ff]">Career Leaders</span> Since{' '}
-                      {INSTITUTE_INFO.established}
-                    </h1>
-
-                    <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">
-                      Industry-led IT training, polytechnic industrial attachments, professional
-                      diplomas, and career placement programs. Learn from real practitioners, build
-                      production-grade projects, and step confidently into your next role.
-                    </p>
-
-                    <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                      <a
-                        href="#courses"
-                        className="h-12 px-8 bg-[#04a9ff] hover:bg-[#0093e0] text-white text-sm sm:text-base font-semibold rounded-lg inline-flex items-center justify-center gap-2.5 transition-colors shadow-lg shadow-[#04a9ff]/20 whitespace-nowrap shrink-0"
-                      >
-                        <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        <span>Browse All Courses</span>
-                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      </a>
-
-                      <button
-                        type="button"
-                        onClick={() => scrollToAdmissions('seminar')}
-                        className="h-12 px-8 bg-[#0b192c] hover:bg-[#121f35] text-white text-sm sm:text-base font-semibold rounded-lg inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                      >
-                        <GraduationCap
-                          className="h-5 w-5 text-[#04a9ff] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>Join Free Seminar</span>
-                      </button>
-                    </div>
-
-                    <div className="mt-7 p-4 rounded-2xl bg-[#f8faff] border border-[#d6dae7] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm font-semibold text-slate-700 max-w-2xl">
-                      {HERO_TRUST_ITEMS.map((item) => (
-                        <div key={item} className="flex items-center gap-2">
-                          <CheckCircle2
-                            className="h-4 w-4 text-[#04a9ff] shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Right 5-column PeopleNTech 4-shape photo collage */}
-                  <div className="lg:col-span-5 relative mx-auto w-full max-w-[520px]">
-                    {/* Mobile clean single card */}
-                    <div className="block lg:hidden relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#d6dae7] shadow-lg bg-[#0b192c]">
-                      <img
-                        src="/src/assets/images/course_web_mern_1798476858141.jpg"
-                        alt="South Bangla Polytechnic Institute training lab"
-                        className="h-full w-full object-cover"
-                        referrerPolicy="no-referrer"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-                        <span className="text-white text-xs font-semibold">Live Mentorship</span>
-                        <div className="flex items-center gap-1.5 bg-white/95 rounded-lg px-2.5 py-1 text-xs font-bold text-[#0b192c]">
-                          <TrendingUp className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                          <span>78% Placement Rate</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Desktop 4-shape collage matching PeopleNTech */}
-                    <div className="hidden lg:block relative h-[490px] w-full">
-                      {/* Main rounded lab image */}
-                      <div className="absolute top-[3%] left-[2%] w-[58%] h-[55%] z-10 rounded-[2rem] overflow-hidden shadow-xl border-2 border-white bg-[#0b192c]">
-                        <img
-                          src="/src/assets/images/course_web_mern_1798476858141.jpg"
-                          alt="Students learning full-stack web engineering in computer lab"
-                          className="h-full w-full object-cover"
-                          referrerPolicy="no-referrer"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
-                        <p className="absolute bottom-4 left-4 text-xs font-semibold text-white">
-                          Live Mentorship
-                        </p>
-                      </div>
-
-                      {/* Top-right circular photo */}
-                      <div className="absolute top-[0%] right-[1%] w-[39%] aspect-square z-20 rounded-full overflow-hidden shadow-xl border-4 border-white bg-[#0b192c]">
-                        <img
-                          src="/src/assets/images/course_cyber_security_1798476857602.jpg"
-                          alt="Cyber security and systems analysis classroom"
-                          className="h-full w-full object-cover"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-
-                      {/* Bottom-left rounded photo */}
-                      <div className="absolute bottom-[5%] left-[0%] w-[48%] h-[34%] z-20 rounded-[1.75rem] overflow-hidden shadow-xl border-2 border-white bg-[#0b192c]">
-                        <img
-                          src="/src/assets/images/course_graphic_design_1798476859263.jpg"
-                          alt="Graphic design and motion studio training"
-                          className="h-full w-full object-cover"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-
-                      {/* Bottom-right hexagon photo */}
-                      <div
-                        className="absolute bottom-[3%] right-[1%] w-[46%] aspect-square z-10 overflow-hidden shadow-xl bg-[#0b192c]"
-                        style={{
-                          clipPath:
-                            'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-                        }}
-                      >
-                        <img
-                          src="/src/assets/images/course_networking_ccna_1798476858363.jpg"
-                          alt="Networking, CCNA and hardware lab session"
-                          className="h-full w-full object-cover scale-105"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-
-                      {/* Placement Rate Stat Card */}
-                      <div className="absolute left-[34%] top-[49%] z-30 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl border border-[#d6dae7]">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 shrink-0">
-                          <TrendingUp className="h-5 w-5" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <p className="text-lg font-bold text-[#0b192c] font-mono tabular-nums leading-none">
-                            78%
-                          </p>
-                          <p className="text-xs font-medium text-slate-500 mt-1">Placement Rate</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
+            {/* 1. Hero matching user's exact reference screenshot */}
+            <HeroSection onAdmissionClick={() => scrollToAdmissions('course')} />
 
             {/* 2. Affiliations & Standards Strip (matching PeopleNTech Section 1) */}
             <PartnersStrip />

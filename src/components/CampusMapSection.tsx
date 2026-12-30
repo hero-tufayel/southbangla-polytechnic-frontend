@@ -737,7 +737,7 @@ export function CampusMapSection() {
               </a>
 
               <a
-                href={`tel:+880${INSTITUTE_INFO.phone.slice(1)}`}
+                href={`tel:+880${INSTITUTE_INFO.phone.replace(/\D/g, '').slice(1)}`}
                 className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 hover:border-[#04a9ff]/60 hover:bg-[#eaf6ff]/40 transition-colors"
               >
                 <div className="h-11 w-11 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-slate-800">
